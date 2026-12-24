@@ -4,6 +4,12 @@
 
 Report vulnerabilities privately through GitHub's “Report a vulnerability” feature at <https://github.com/gouveatech/charts/security/advisories/new>. Do not open a public issue.
 
+## Supported versions
+
+| Version | Supported |
+|---|---|
+| 0.1.x | Yes |
+
 ## Scope and guarantees
 
 - Labels, titles and descriptions must be printable UTF-8 and are escaped for SVG text before markup is marked trusted.

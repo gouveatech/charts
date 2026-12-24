@@ -1,6 +1,6 @@
 # GouveaTech Charts
 
-Accessible server-rendered SVG charts for PHP 8.1–8.5. This P1 implements bounded KPIs, sparklines and simple horizontal bars with no JavaScript runtime requirement.
+Accessible server-rendered SVG charts for PHP 8.1–8.5. Version 0.1.0 implements bounded KPIs, sparklines and simple horizontal bars with no JavaScript runtime requirement.
 
 The canonical framework roadmap describes a hybrid engine: PHP-generated SVG for small charts, KPIs and sparklines, followed by an optional progressive JavaScript wrapper for advanced interactive charts. This phase establishes the server SVG contract. The interactive wrapper, calendars and dashboard composition are later work.
 
@@ -14,14 +14,20 @@ The canonical framework roadmap describes a hybrid engine: PHP-generated SVG for
 - A Core CLI work-unit integration regression, with Core present only in development dependencies.
 - No React, Vue, Tailwind, Node.js, database driver or browser code.
 
+## Installation
+
+```sh
+composer require gouveatech/charts:^0.1
+```
+
+The only runtime dependency is `gouveatech/ui:^0.1.1`. Assets, DataLayer and DataGrid are not required.
+
 ## Development setup
 
 ```sh
 composer install
 composer check
 ```
-
-This P1 is not a Packagist release. Do not use a Packagist install command until a later release mission approves publication.
 
 ## Usage
 
@@ -47,4 +53,4 @@ echo $bars->toString();
 echo $kpi->toString();
 ```
 
-Values are chart measurements, not financial arithmetic. Format money in the application before creating presentation text; the renderers do not convert `Money` values or query a database. See [integration contracts](docs/INTEGRATION.md), [accessibility](docs/ACCESSIBILITY.md), [architecture](ARCHITECTURE.md) and [security](SECURITY.md).
+Values are chart measurements, not financial arithmetic. Format money in the application before creating presentation text; the renderers do not convert `Money` values or query a database. For responsive layouts add consumer CSS such as `.gt-chart { max-width: 100%; height: auto; }`; Charts emits no inline styles. Release notes and known limits: [v0.1.0](docs/RELEASE-NOTES-v0.1.0.md). See [integration contracts](docs/INTEGRATION.md), [accessibility](docs/ACCESSIBILITY.md), [architecture](ARCHITECTURE.md) and [security](SECURITY.md).

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — GT-FRAMEWORK-057 P1
+## 0.1.0 — 2026-12-24
+
+First stable release. Implementation GT-FRAMEWORK-057; independent audit GT-FRAMEWORK-058 approved functional commit `dad2e89`. See [docs/RELEASE-NOTES-v0.1.0.md](docs/RELEASE-NOTES-v0.1.0.md).
 
 - Added validated chart series, server-generated SVG sparklines and horizontal bars, and a display-ready KPI image.
 - Returned generated output as `GouveaTech\Ui\Html\TrustedHtml` with escaped labels and accessible descriptions.
