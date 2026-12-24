@@ -47,7 +47,9 @@ Os testes validam XML SVG, geometria plana, dados de um ponto, pontos/valores in
 
 ## GitHub, catálogo e publicação
 
-A pasta `charts` não existia no workspace. Foi inicializado um repositório local `main` com `origin` configurado para `https://github.com/gouveatech/charts.git`. A consulta GitHub respondeu 404 e a busca por repositório não encontrou resultado. Assim, não há remoto para integrar nem workflow público a consultar; o commit local ainda está pendente neste registro.
+A pasta `charts` não existia no workspace. Foi inicializado um repositório local `main` com `origin` configurado para `https://github.com/gouveatech/charts.git`. A consulta GitHub respondeu 404 e a busca por repositório não encontrou resultado. Assim, não há remoto para integrar nem workflow público a consultar.
+
+Commit funcional local: `3cbffb8925aa8f445bcfbfcb12b281e6250972ac`. A consulta ao endpoint do repositório foi repetida em 24/12/2026 pela integração GitHub e retornou HTTP 404. O push e a CI pública continuam bloqueados até existir o repositório remoto.
 
 A seção 30 do [catálogo ADM](../../../docs/inventario/CATALOGO-APLICATIVOS-GOUVEATECH.md) registra a P1 e o bloqueio de transporte. Não se criou tag, release ou versão Packagist.
 
