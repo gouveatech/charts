@@ -11,9 +11,12 @@ The primary asset is the integrity of SVG markup embedded in an application page
 | Non-finite values corrupt SVG coordinates | Reject NaN and infinity; normalized sparkline geometry; finite-coordinate guard | `ChartSeriesTest`, renderer tests |
 | Resource exhaustion by extreme input | At most 50 points, 120-byte labels, 240-byte titles, bounded descriptions and dimensions | `ChartSeriesTest`, configuration tests |
 | Negative values misrepresented by simple bars | Bar renderer rejects negative values explicitly | `BarChartRendererTest` |
+| Empty accessible name through invisible-only text | Every text field must contain a visible character | `AuditRegressionTest` |
+| Overlapping or misleading visible text (labels over bars, truncated magnitudes) | Clipped text columns, width-based ellipsis, exponent-preserving compact numbers | `AuditRegressionTest` |
 
 ## Residual risks
 
 - `TrustedHtml` is a trust declaration, not a sanitizer; applications must preserve the UI package's documented boundary.
 - SVG support and accessibility announcements vary across email clients, PDF exporters and assistive technologies. The package's automated XML checks do not replace manual screen-reader testing.
+- Bidirectional override characters inside otherwise visible text are accepted and rendered escaped; they can reorder the visible label (spoofing). Applications that display untrusted labels should normalize or reject them.
 - The application owns the correctness, privacy and tenant scope of the measurements supplied to a renderer.

@@ -11,6 +11,12 @@ use GouveaTech\Ui\Html\TrustedHtml;
 /** @internal The only constructor of trusted chart SVG markup. */
 final class SvgDocument
 {
+    /**
+     * Callers limit their own description to 8000 bytes; renderers append the series label and up to 50
+     * label/value pairs (at most about 7.6 KB), so the composed description may exceed the caller's limit.
+     */
+    public const MAX_COMPOSED_DESCRIPTION = 16384;
+
     private function __construct()
     {
     }
@@ -18,7 +24,7 @@ final class SvgDocument
     public static function render(ChartSize $size, string $title, string $description, string $body): TrustedHtml
     {
         ChartText::assert($title, 'Chart title', 240);
-        ChartText::assert($description, 'Chart description', 8000);
+        ChartText::assert($description, 'Chart description', self::MAX_COMPOSED_DESCRIPTION);
 
         return TrustedHtml::fromTrustedSource(
             '<svg xmlns="http://www.w3.org/2000/svg" class="gt-chart" role="img" focusable="false" width="'

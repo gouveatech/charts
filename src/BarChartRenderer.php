@@ -43,24 +43,33 @@ final class BarChartRenderer
         $labelColumn = min(180, (int) floor($this->width * 0.32));
         $plotStart = $labelColumn + 12;
         $plotWidth = $this->width - $plotStart - 100;
+        $valueStart = $plotStart + $plotWidth + 4;
+        $valueWidth = $this->width - $valueStart;
         $maxValue = max(1.0, ...$values);
-        $body = '';
+        $labels = '';
+        $bars = '';
+        $numbers = '';
         $summary = [];
 
         foreach ($series->points as $index => $point) {
             $baseline = 24 + ($index * $this->rowHeight);
             $barY = $baseline - 10;
             $barWidth = ($values[$index] / $maxValue) * $plotWidth;
-            $short = ChartText::shortLabel($point->label, 14);
+            $short = ChartText::fitLabel($point->label, (float) ($labelColumn - 4), 12.0);
             $pointSummary = $point->label . ': ' . ChartText::value($point->value);
             $summary[] = $pointSummary;
-            $body .= '<text x="8" y="' . $baseline . '" text-anchor="start"><title>' . Escaper::text($pointSummary)
-                . '</title>' . Escaper::text($short) . '</text>';
-            $body .= '<rect x="' . $plotStart . '" y="' . $barY . '" width="' . ChartText::coordinate($barWidth)
+            $labels .= '<text x="8" y="' . $baseline . '" text-anchor="start" font-size="12" fill="currentColor"><title>'
+                . Escaper::text($pointSummary) . '</title>' . Escaper::text($short) . '</text>';
+            $bars .= '<rect x="' . $plotStart . '" y="' . $barY . '" width="' . ChartText::coordinate($barWidth)
                 . '" height="16" rx="4" fill="currentColor"><title>' . Escaper::text($pointSummary) . '</title></rect>';
-            $body .= '<text x="' . ($this->width - 8) . '" y="' . $baseline . '" text-anchor="end"><title>'
-                . Escaper::text($pointSummary) . '</title>' . Escaper::text(ChartText::shortLabel(ChartText::value($point->value), 14)) . '</text>';
+            $numbers .= '<text x="' . ($valueWidth - 8) . '" y="' . $baseline . '" text-anchor="end" font-size="12" fill="currentColor"><title>'
+                . Escaper::text($pointSummary) . '</title>' . Escaper::text(ChartText::compactValue($point->value)) . '</text>';
         }
+
+        // Nested viewports clip each text column, so no label or number can be drawn over the bars.
+        $body = '<svg x="0" y="0" width="' . ($plotStart - 4) . '" height="' . $height . '" overflow="hidden">' . $labels . '</svg>'
+            . $bars
+            . '<svg x="' . $valueStart . '" y="0" width="' . $valueWidth . '" height="' . $height . '" overflow="hidden">' . $numbers . '</svg>';
 
         $accessibleDescription = trim($description . ' ' . $series->label . ': ' . implode('; ', $summary));
         return SvgDocument::render($size, $title, $accessibleDescription, $body);
