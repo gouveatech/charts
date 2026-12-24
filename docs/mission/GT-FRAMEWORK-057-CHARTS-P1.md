@@ -53,6 +53,8 @@ Commit funcional local: `3cbffb8925aa8f445bcfbfcb12b281e6250972ac`. A consulta a
 
 A seção 30 do [catálogo ADM](../../../docs/inventario/CATALOGO-APLICATIVOS-GOUVEATECH.md) registra a P1 e o bloqueio de transporte. Não se criou tag, release ou versão Packagist.
 
+O catálogo foi commitado e enviado ao ADM no commit `d7af5be95e317fd43593fd08e14bc14476773552`; uma nova consulta confirmou `HEAD == origin/main`. A consulta à API de Actions do ADM para esse SHA retornou zero execuções. Isso não representa nem substitui a CI do Charts, que não pôde ser disparada sem o remoto do pacote.
+
 ## Limites desta fase e P2
 
 - Não há gráfico de linhas completo, barras negativas, multi-séries, escalas configuráveis, eixos temporais ou extensões de plugin.
