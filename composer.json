@@ -1,0 +1,53 @@
+{
+  "name": "gouveatech/charts",
+  "description": "Accessible server-rendered SVG sparklines and simple bar charts for PHP.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["charts", "svg", "accessibility", "server-rendered", "php"],
+  "homepage": "https://github.com/gouveatech/charts",
+  "authors": [
+    { "name": "Angelo Gouvea", "homepage": "https://github.com/gouveatech" }
+  ],
+  "support": {
+    "issues": "https://github.com/gouveatech/charts/issues",
+    "source": "https://github.com/gouveatech/charts",
+    "security": "https://github.com/gouveatech/charts/security/policy"
+  },
+  "require": {
+    "php": ">=8.1 <8.6",
+    "gouveatech/ui": "^0.1.1"
+  },
+  "require-dev": {
+    "ext-dom": "*",
+    "gouveatech/core": "^0.1.0",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5"
+  },
+  "suggest": {
+    "gouveatech/assets": "Publish optional external styles and the progressive chart module planned for a later phase.",
+    "gouveatech/core": "Compose rendered chart fragments in application work units."
+  },
+  "autoload": {
+    "psr-4": { "GouveaTech\\Charts\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "GouveaTech\\Charts\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "validate-metadata": "composer validate --strict",
+    "lint": "php scripts/lint.php",
+    "test": "phpunit --configuration phpunit.xml.dist --fail-on-skipped",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+    "security-audit": "composer audit",
+    "example": "php examples/basic.php",
+    "check": ["@validate-metadata", "@lint", "@test", "@analyse", "@security-audit", "@example"]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {},
+    "platform-check": true,
+    "platform": { "php": "8.1.0" }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
