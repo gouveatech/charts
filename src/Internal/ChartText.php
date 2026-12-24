@@ -91,7 +91,10 @@ final class ChartText
     /** @return list<string> */
     private static function graphemes(string $value): array
     {
-        if (preg_match_all('/\X/u', $value, $matches) === false) {
+        // A portable cluster: one base code point plus combining marks, variation selectors, skin-tone
+        // modifiers and ZWJ-joined code points. PCRE2 before 10.43 (PHP 8.1–8.3 builds) merges
+        // consecutive emoji into one \X match, so \X cannot be used for width estimation.
+        if (preg_match_all('/\P{M}(?:[\p{M}\x{FE00}-\x{FE0F}\x{1F3FB}-\x{1F3FF}]|\x{200D}\P{M})*|\p{M}+/su', $value, $matches) === false) {
             throw new InvalidArgumentException('The chart label could not be read as UTF-8.');
         }
 

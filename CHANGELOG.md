@@ -13,5 +13,6 @@
 - Long KPI values are shrunk (down to 18 px) and, if still too wide, compressed with `textLength` instead of being clipped.
 - Visible bar numbers longer than 10 characters use four significant digits with their exponent (for example `1.235e+20`) instead of a truncated digit string; the exact value stays in `<desc>`.
 - Negative zero is printed as `0`.
+- Text width estimation uses its own code-point clustering, because PCRE2 before 10.43 (PHP 8.1–8.3 builds) merges consecutive emoji into one `\X` grapheme and underestimated their width.
 - A caller description up to the documented 8000 bytes is accepted with a maximal series; the composed SVG description limit is 16384 bytes.
 - Text containing only invisible characters (spaces, format controls, combining marks) is rejected, so every chart has a perceivable accessible name.

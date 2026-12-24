@@ -12,6 +12,7 @@ use GouveaTech\Charts\ChartPoint;
 use GouveaTech\Charts\ChartSeries;
 use GouveaTech\Charts\Kpi;
 use GouveaTech\Charts\KpiRenderer;
+use GouveaTech\Charts\Internal\ChartText;
 use GouveaTech\Charts\SparklineRenderer;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -223,5 +224,15 @@ final class AuditRegressionTest extends TestCase
         $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
 
         return $xpath;
+    }
+
+    /** A8: width estimation segments emoji per pictograph on every PCRE2 version (PHP 8.1–8.3 merge them in \\X). */
+    public function testTextWidthSegmentationIsPortable(): void
+    {
+        self::assertEqualsWithDelta(39.0, ChartText::estimatedWidth(str_repeat("\u{1F600}", 3), 10.0), 0.001);
+        self::assertEqualsWithDelta(13.0, ChartText::estimatedWidth("\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}", 10.0), 0.001);
+        self::assertEqualsWithDelta(13.0, ChartText::estimatedWidth("\u{1F44D}\u{1F3FD}", 10.0), 0.001);
+        self::assertEqualsWithDelta(6.2, ChartText::estimatedWidth("e\u{301}", 10.0), 0.001);
+        self::assertSame('e' . "\u{301}" . 'e' . "\u{301}" . '…', ChartText::fitLabel(str_repeat("e\u{301}", 10), 23.0, 10.0));
     }
 }
