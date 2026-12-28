@@ -17,10 +17,10 @@ The canonical framework roadmap describes a hybrid engine: PHP-generated SVG for
 ## Installation
 
 ```sh
-composer require gouveatech/charts:^0.1
+composer require gouveatech/charts:^0.2
 ```
 
-The only runtime dependency is `gouveatech/ui:^0.1.1`. Assets, DataLayer and DataGrid are not required.
+The only runtime dependency is `gouveatech/ui:^0.1.1 || ^0.2.0`. Assets, DataLayer and DataGrid are not required.
 
 ## Development setup
 
@@ -54,3 +54,11 @@ echo $kpi->toString();
 ```
 
 Values are chart measurements, not financial arithmetic. Format money in the application before creating presentation text; the renderers do not convert `Money` values or query a database. For responsive layouts add consumer CSS such as `.gt-chart { max-width: 100%; height: auto; }`; Charts emits no inline styles. Release notes and known limits: [v0.1.0](docs/RELEASE-NOTES-v0.1.0.md). See [integration contracts](docs/INTEGRATION.md), [accessibility](docs/ACCESSIBILITY.md), [architecture](ARCHITECTURE.md) and [security](SECURITY.md).
+
+## License
+
+Starting with `v0.2.0`, this package is source-available under the MIT License, Commons Clause 1.0 and
+GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, modification and
+integration into commercial software and SaaS, and restricts selling or hosting the package itself or a
+substantially equivalent derivative. Earlier releases (`v0.1.0`) remain under their original MIT terms. This is not an
+OSI-approved open source license. See [LICENSE](LICENSE).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-28
+
+- The license is now source-available under MIT + Commons Clause 1.0 + GouveaTech Commercial Integration and
+  Attribution Addendum 1.0. Earlier releases (`v0.1.0`) remain under their original MIT terms.
+- Composer requirements now accept the source-available releases of: `gouveatech/ui` ^0.1.1 || ^0.2.0.
+- PHP code, APIs and behavior are unchanged.
+
 ## 0.1.0 — 2026-12-24
 
 First stable release. Implementation GT-FRAMEWORK-057; independent audit GT-FRAMEWORK-058 approved functional commit `dad2e89`. See [docs/RELEASE-NOTES-v0.1.0.md](docs/RELEASE-NOTES-v0.1.0.md).
